@@ -365,12 +365,12 @@ dialog::backdrop{background:rgba(13,6,9,.93)}
 }
 /* היכרות: התמונה היא שכבה שקופה מאוד שנמוגה לרקע הכהה, והכתב לידה */
 @media(min-width:761px){
-  .meet img{left:0;top:var(--nav);transform:none;width:62%;height:calc(100% - var(--nav));max-width:none;aspect-ratio:auto;object-fit:cover;object-position:50% 30%;opacity:.18;border:0;border-radius:0;box-shadow:none;-webkit-mask:radial-gradient(70% 75% at 45% 45%,#000 30%,transparent 80%);mask:radial-gradient(70% 75% at 45% 45%,#000 30%,transparent 80%)}
+  .meet img{left:0;top:var(--nav);transform:none;width:62%;height:calc(100% - var(--nav));max-width:none;aspect-ratio:auto;object-fit:cover;object-position:50% 30%;opacity:.3;border:0;border-radius:0;box-shadow:none;-webkit-mask:radial-gradient(70% 75% at 45% 45%,#000 30%,transparent 80%);mask:radial-gradient(70% 75% at 45% 45%,#000 30%,transparent 80%)}
   .meet::before{background:linear-gradient(0deg,#2e1220 0 var(--cut,0px),rgba(40,16,27,.85) calc(var(--cut,0px) + 40px),rgba(23,12,17,0) calc(var(--cut,0px) + 190px))}
   .meet div{right:max(7vw,calc(50% - 600px));width:min(46%,600px)}
 }
 @media(max-width:760px){
-  .meet img{height:72%;opacity:.16;-webkit-mask:linear-gradient(0deg,transparent 0,#000 55%);mask:linear-gradient(0deg,transparent 0,#000 55%)}
+  .meet img{height:72%;opacity:.26;-webkit-mask:linear-gradient(0deg,transparent 0,#000 55%);mask:linear-gradient(0deg,transparent 0,#000 55%)}
   .meet::before{background:linear-gradient(0deg,#2e1220 0 var(--cut,0px),rgba(23,12,17,0) calc(var(--cut,0px) + 120px))}
 }
 }
