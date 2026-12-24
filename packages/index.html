@@ -969,17 +969,17 @@ seats.forEach((b, i) => { b.onclick = () => {
   screens.forEach((w, i) => { const v = w.querySelector('video');
     v.addEventListener('play', () => { if (nx && nx.w === w && v.duration - v.currentTime <= LOGO_IN + .5) return; stop(); });
     v.addEventListener('seeking', () => { if (!nx || nx.w !== w) return; stop(); setTimeout(() => { if (v.paused && document.activeElement !== w.querySelector('.vp-seek')) v.play().catch(() => {}); }, 450); }); /* חזרה אחורה עם הסמן או בהקשה כפולה מבטלת את ההצעה, והטיזר ממשיך משם */
-    let offered = false; const LOGO_IN = 7.4; /* הלוגו בסוף כל טיזר אורך כ־8.9 שניות: ההצעה עולה בערך שנייה וחצי אחרי שהוא מתחיל */
+    let offered = false; const LOGO_IN = 8.6; /* הלוגו בסוף כל טיזר מתחיל כ־8.7 שניות לפני הסוף: המעבר לטיזר הבא מתחיל ברגע שהלוגו מגיע */
     v.addEventListener('timeupdate', () => { if (!v.duration || w.hidden) return; const at = v.duration - v.currentTime; if (at > LOGO_IN + 1) offered = false; else if (!offered && at <= LOGO_IN && !v.paused) { offered = true; offer(); } });
     v.addEventListener('ended', () => { if (nx && nx.w === w) return; offer(); });
     const offer = () => { stop(); const j = (i + 1) % screens.length; if (w.hidden) return; /* אחרי הטיזר האחרון מוצע שוב הראשון */
-      const el = document.createElement('div'); el.className = 'next'; let left = 10;
+      const el = document.createElement('div'); el.className = 'next'; let left = 3;
       el.innerHTML = `<div class="nx-in"><small>הטיזר הבא בעוד <b>${left}</b></small><button class="nx-go" aria-label="הפעלת הטיזר הבא עכשיו"><img src="../media/teaser${TEASERS[j]}.jpg" alt=""><svg viewBox="0 0 40 40"><circle class="nx-r" cx="20" cy="20" r="17"/><path d="M16 13l11 7-11 7z"/></svg><span class="nx-len">${mmss(TEASER_LEN[TEASERS[j] - 1])}</span></button><div class="nx-row"><button class="nx-no">ביטול</button><button class="nx-yes">הפעלה</button></div></div>`;
       w.append(el); const ring = el.querySelector('.nx-r'), L = 2 * Math.PI * 17; ring.style.strokeDasharray = L; ring.style.strokeDashoffset = 0;
       const t0 = performance.now(), go = () => { stop(); const wasBig = w.classList.contains('big'); if (wasBig) w.big(false);
         seats[j].click(); if (wasBig) screens[j].big(true); document.dispatchEvent(new Event('fullscreenchange'));
         const nv = screens[j].querySelector('video'); setTimeout(() => { if (nv.paused && !nv.ended) { nv.muted = true; nv.play().catch(() => {}); } }, 600); /* אם הדפדפן לא מרשה להתחיל עם קול, מתחיל בלי קול */ };
-      w.classList.add('nxon'); nx = {w, el, tick: setInterval(() => { const s = (performance.now() - t0) / 1000; ring.style.strokeDashoffset = (L * Math.min(1, s / 10)).toFixed(1); const n = Math.max(0, Math.ceil(10 - s)); if (n !== left) { left = n; el.querySelector('b').textContent = n; } if (s >= 10) go(); }, 100)};
+      w.classList.add('nxon'); nx = {w, el, tick: setInterval(() => { const s = (performance.now() - t0) / 1000; ring.style.strokeDashoffset = (L * Math.min(1, s / 3)).toFixed(1); const n = Math.max(0, Math.ceil(3 - s)); if (n !== left) { left = n; el.querySelector('b').textContent = n; } if (s >= 3) go(); }, 100)};
       el.querySelector('.nx-go').onclick = el.querySelector('.nx-yes').onclick = e => { e.stopPropagation(); go(); }; el.querySelector('.nx-no').onclick = e => { e.stopPropagation(); stop(); w.reset(); };
       el.querySelector('.nx-in').onclick = e => e.stopPropagation();
     };
