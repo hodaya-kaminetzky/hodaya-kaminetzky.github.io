@@ -165,7 +165,7 @@ footer .full.wait{clip-path:inset(50.5% 0 0)}
 /* המקומות */
 .places{padding:clamp(40px,6vw,76px) 0;overflow:hidden;display:grid;grid-template-columns:100%;gap:10px}
 .places h2{text-align:center;font-size:clamp(1.8rem,3.4vw,2.6rem)}
-.beltbox{position:relative;overflow:hidden}.belt{display:flex;width:max-content;animation:belt 60s linear infinite;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.beltbox .nudge{top:calc(50% - 24px)}@media(max-width:760px){.beltbox .nudge{display:none}}
+.beltbox{position:relative;overflow:hidden}.belt{display:flex;width:max-content;animation:belt 60s linear infinite;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .belt span{display:flex;align-items:center;font-weight:200;font-size:clamp(1.7rem,3.6vw,2.9rem);white-space:nowrap;color:var(--soft)}
 .belt span::after{content:"";width:26px;height:26px;margin:0 28px;background:url(../media/butterfly.png) center/contain no-repeat}
 @keyframes belt{to{transform:translateX(50%)}}
@@ -416,7 +416,7 @@ footer .full{cursor:pointer;-webkit-tap-highlight-color:transparent}
   <div class="tracks" id="tracks"><div class="ticks"></div><div class="v1" id="v1"></div><svg class="a1" id="a1" preserveAspectRatio="none" viewBox="0 0 600 30" aria-hidden="true"></svg><div class="head2" id="play" aria-hidden="true"><svg class="bfly" viewBox="150 0 293 285"></svg></div></div>
 </div></section>
 
-<section class="places"><h2>איפה נצלם?</h2><div class="beltbox"><div class="belt" id="belt"></div><button class="nudge l" aria-label="מקומות משמאל">‹</button><button class="nudge r" aria-label="מקומות מימין">›</button></div></section>
+<section class="places"><h2>איפה נצלם?</h2><div class="beltbox"><div class="belt" id="belt"></div></div></section>
 
 <section class="cinema zone" id="films"><div class="wrap"><h2>טיזרים</h2>
   <div class="screen" id="screen"><div class="glow" id="glow"></div></div><div class="seats" id="seats"></div></div></section>
@@ -459,7 +459,6 @@ if (!calm) { const b = $('belt'), box = b.parentNode; b.style.animation = 'none'
   b.addEventListener('pointerdown', e => { down = true; moved = false; push = 0; sx = e.clientX; from = x; });
   b.addEventListener('pointermove', e => { if (!down) return; if (!moved && Math.abs(e.clientX - sx) > 6) { moved = true; b.setPointerCapture(e.pointerId); } if (moved) x = from + (e.clientX - sx); });
   ['pointerup', 'pointercancel'].forEach(n => b.addEventListener(n, () => { down = false; }));
-  box.querySelector('.l').onclick = () => { push += 360; }; box.querySelector('.r').onclick = () => { push -= 360; };
   new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } on = v; }, {rootMargin: '100px'}).observe(box); }
 $('word').innerHTML = [...'HODAYA'].map((c, i) => `<span aria-hidden="true" style="animation-delay:${i * .07}s">${c}</span>`).join('');
 
@@ -666,7 +665,7 @@ root.classList.add('hold'); started = true; run(); open();
 
 // המסלול: סרט צילום לאורך האתר. הודיה הולכת עליו עם הגלילה, עוברת מצד לצד בין הקטעים, ונעצרת לצלם ליד הלוגו
 const trail = $('trail'), girlBox = $('girlbox'), NS = 'http://www.w3.org/2000/svg';
-let start0v = 130, startNv = 78, startXL = 12, waBot = 0, gS = null, curShift = 0, stageTop0 = 0, edges = [0, 1e5], deskRel = [], deskScenes = [], monRel = {t: 0, b: 0}, dodge = 0, fitZ = 1, words = [], teas = [], mini = 0, trig = Infinity, legs = [], road = [], roadLen = 0, at0 = 0, stride = 0, face = -1, still = 0, size = 204, lastT = 0, morph = 0, born0 = 0, frame = -1;
+let start0v = 130, startNv = 78, startXL = 12, waBot = 0, gS = null, curShift = 0, stageTop0 = 0, edges = [0, 1e5], deskRel = [], deskScenes = [], monRel = {t: 0, b: 0}, dodge = 0, fitZ = 1, words = [], teas = [], mini = 0, trig = Infinity, legs = [], road = [], ride = [], roadLen = 0, at0 = 0, stride = 0, face = -1, still = 0, size = 204, lastT = 0, morph = 0, born0 = 0, frame = -1;
 const girl = $('girl'), glow = $('glow'), turn = $('turn'), mark = document.querySelector('footer .full'), face0 = meet.querySelector('img');
 const shine = (x, y, z, o) => { glow.style.opacity = o.toFixed(3); if (o > 0) glow.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${z.toFixed(3)})`; };
 const tone = q => { const C = [[232, 57, 106], [239, 95, 92], [246, 150, 46]], k = clamp(q) * 2, i = Math.min(1, Math.floor(k)); return `rgb(${C[i].map((v, j) => Math.round(mix(v, C[i + 1][j], k - i))).join(',')})`; };
@@ -704,6 +703,12 @@ const pave = () => { fitGap();
     lit.style.strokeDasharray = `${len} ${len + 9}`; legs.push({lit, len, from: roadLen, off: -1, s}); roadLen += len;
   });
   legs.forEach(l => { l.lit.style.stroke = tone((l.from + l.len / 2) / roadLen); }); at0 = clamp(at0, 0, roadLen);
+  // מעבר מצד לצד נמשך לאורך גלילה ארוכה, כדי שהדמות תלך לפי הגלילה ולא תעוף מקיר לקיר
+  { const cr = []; let i0 = -1; for (let i = 1; i < road.length; i++) { const mv = Math.abs(road[i][1] - road[i - 1][1]) > .5; if (mv && i0 < 0) i0 = i - 1; if ((!mv || i === road.length - 1) && i0 >= 0) { const j = mv ? i : i - 1; cr.push([road[i0][0], road[j][0], road[i0][2], road[j][2], Math.abs(road[j][1] - road[i0][1])]); i0 = -1; } }
+    ride = [[road[0][2], 0]]; let prevY = road[0][2];
+    cr.forEach((c, n) => { const S = Math.max(0, c[4] * .6 - (c[3] - c[2])) / 2, nx = cr[n + 1] ? cr[n + 1][2] : road[road.length - 1][2], pre = Math.min(S, (c[2] - prevY) * .45), post = Math.min(S, (nx - c[3]) * .45);
+      ride.push([c[2] - pre, c[0]], [c[3] + post, c[1]]); prevY = c[3] + post; });
+    ride.push([Math.max(prevY + 1, road[road.length - 1][2]), roadLen]); }
   // איפה יש טקסט בדף, כדי שהדמות תתכווץ כשהיא מגיעה אליו
   const doc = r => ({l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY}), rg = document.createRange();
   words = []; all('.places h2, #films h2, #films .note, #photos h2, #prices h2, #prices .more, footer h2, footer p, footer small').forEach(e => { rg.selectNodeContents(e); [...rg.getClientRects()].forEach(r => words.push(doc(r))); });
@@ -717,6 +722,7 @@ const pave = () => { fitGap();
   scenes.forEach((s, k) => { const sr = s.getBoundingClientRect(), sp = s.querySelector('h3 span'), had = sp.textContent; sp.textContent = SCENES[k][0];
     [sp, s.querySelector('p')].forEach(e => { rg.selectNodeContents(e); [...rg.getClientRects()].forEach(r => deskScenes[k].push(rel(r, mon.top - sr.top))); }); sp.textContent = had; });
 };
+const along = T => { let a = 0, b = ride.length - 1; if (b < 1) return find(T, 2)[0]; while (b - a > 1) { const m = (a + b) >> 1; ride[m][0] <= T ? a = m : b = m; } const p = ride[a], q = ride[b]; return mix(p[1], q[1], clamp((T - p[0]) / ((q[0] - p[0]) || 1))); };
 const find = (v, k) => { let a = 0, b = road.length - 1; while (b - a > 1) { const m = (a + b) >> 1; road[m][k] <= v ? a = m : b = m; } const p = road[a], q = road[b], t = clamp((v - p[k]) / ((q[k] - p[k]) || 1)); return p.map((n, i) => mix(n, q[i], t)); };
 const stroll = now => {
   requestAnimationFrame(stroll); const dt = Math.min(.05, (now - lastT) / 1000); lastT = now; if (flat || !road.length || document.getElementById('big').open) return; /* כשתמונה פתוחה הדמות נחה, כדי שהזום יהיה חלק */
@@ -729,7 +735,7 @@ const stroll = now => {
   // כל עוד דף ההיכרות עומד, שכבת הסרט קבועה על המסך (כמו הדף עצמו) כדי שלא תרעד בגלילה
   if (trail._fx !== stuck) { trail._fx = stuck; const par = trail.parentElement, base = par.getBoundingClientRect().top + scrollY; trail.style.position = stuck ? 'fixed' : ''; trail.style.top = stuck ? (base - stageTop0) + 'px' : ''; trail.style.height = stuck ? par.offsetHeight + 'px' : ''; }
   legs.forEach(l => { const L = l.s; if (L._o !== show0) { L._o = show0; L.style.opacity = show0; } });
-  const hold = morph > 0 && scrollY + innerHeight > trig - mark.offsetHeight - 90 /* אחרי שהתחילה לעוף ללוגו, רק גלילה אמיתית למעלה מחזירה אותה. נגיעה, רעידה או שינוי בגובה המסך בטלפון לא */, rush = hold || scrollY + innerHeight - 12 > trig, stop = roadLen - 2, start0 = start0v, G0 = stuck ? find(stageTop0 + innerHeight * k, 2)[0] : 0, gsN = stuck && grow > .97 && (gS === null || shift < gS) ? (gS = shift) : 0, goal = Math.max(start0, stuck ? (gS && gS < -1 ? mix(start0, G0, clamp(1 - shift / gS)) : start0) /* מהרגע שהפרפר נפתח עד שהדף ממשיך, היא יורדת מלמעלה בהדרגה */ : rush ? stop : Math.min(stop, find(scrollY + innerHeight * k, 2)[0])), far = goal - at0, step = rush && far > 0 ? Math.min(far, size * 6 * dt) : far * (1 - Math.exp(-dt * 5)); at0 = Math.abs(far) < .4 ? goal : at0 + step; if (hold) at0 = stop;
+  const hold = morph > 0 && scrollY + innerHeight > trig - mark.offsetHeight - 90 /* אחרי שהתחילה לעוף ללוגו, רק גלילה אמיתית למעלה מחזירה אותה. נגיעה, רעידה או שינוי בגובה המסך בטלפון לא */, rush = hold || scrollY + innerHeight - 12 > trig, stop = roadLen - 2, start0 = start0v, G0 = stuck ? along(stageTop0 + innerHeight * k) : 0, gsN = stuck && grow > .97 && (gS === null || shift < gS) ? (gS = shift) : 0, goal = Math.max(start0, stuck ? (gS && gS < -1 ? mix(start0, G0, clamp(1 - shift / gS)) : start0) /* מהרגע שהפרפר נפתח עד שהדף ממשיך, היא יורדת מלמעלה בהדרגה */ : rush ? stop : Math.min(stop, along(scrollY + innerHeight * k))), far = goal - at0, step = rush && far > 0 ? Math.min(far, size * 6 * dt) : far * (1 - Math.exp(-dt * 9)); at0 = Math.abs(far) < .4 ? goal : at0 + step; if (hold) at0 = stop;
   if (at0 < start0) at0 = start0; const p = find(at0, 0), sh = shift; const v = Math.abs(step) / Math.max(dt, .001), go = clamp(v / 60), near = p[2] + sh > scrollY - 40 && p[2] + sh - size < scrollY + innerHeight + 40;
   const ink = at0 + size * .24 * part(at0, stop - size, stop);
   legs.forEach(l => { const o = Math.round(l.len - clamp(ink - l.from, 0, l.len)); if (o !== l.off) { l.off = o; l.lit.style.strokeDashoffset = o; l.lit.style.visibility = o >= l.len ? 'hidden' : ''; } });
