@@ -363,11 +363,16 @@ dialog::backdrop{background:rgba(13,6,9,.93)}
   .meet::before{background:linear-gradient(0deg,#2e1220 0 var(--cut,0px),rgba(23,12,17,.95) calc(var(--cut,0px) + 30px),rgba(23,12,17,.95) 44%,rgba(23,12,17,0) 72%)}
   .meet div{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,5vh)}
 }
-/* במחשב: התמונה בהיכרות ממוסגרת בצד שמאל ולא על כל המסך */
+/* היכרות: התמונה היא שכבה שקופה מאוד שנמוגה לרקע הכהה, והכתב לידה */
 @media(min-width:761px){
-  .meet img{left:max(7vw,40px);top:calc(50% + var(--nav)/2);transform:translateY(-50%);width:auto;height:min(60vh,540px);max-width:44vw;aspect-ratio:1/1;object-position:50% 30%;border-radius:22px;border:0;box-shadow:0 0 0 1px rgba(251,246,242,.18),0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(232,57,106,.22)}
+  .meet img{left:0;top:var(--nav);transform:none;width:62%;height:calc(100% - var(--nav));max-width:none;aspect-ratio:auto;object-fit:cover;object-position:50% 30%;opacity:.18;border:0;border-radius:0;box-shadow:none;-webkit-mask:radial-gradient(70% 75% at 45% 45%,#000 30%,transparent 80%);mask:radial-gradient(70% 75% at 45% 45%,#000 30%,transparent 80%)}
   .meet::before{background:linear-gradient(0deg,#2e1220 0 var(--cut,0px),rgba(40,16,27,.85) calc(var(--cut,0px) + 40px),rgba(23,12,17,0) calc(var(--cut,0px) + 190px))}
-  .meet div{width:min(42%,640px)}
+  .meet div{right:max(7vw,calc(50% - 600px));width:min(46%,600px)}
+}
+@media(max-width:760px){
+  .meet img{height:72%;opacity:.16;-webkit-mask:linear-gradient(0deg,transparent 0,#000 55%);mask:linear-gradient(0deg,transparent 0,#000 55%)}
+  .meet::before{background:linear-gradient(0deg,#2e1220 0 var(--cut,0px),rgba(23,12,17,0) calc(var(--cut,0px) + 120px))}
+}
 }
 /* הפרפר בלוגו שבתחתית: בועה */
 footer .full{cursor:pointer;-webkit-tap-highlight-color:transparent}
