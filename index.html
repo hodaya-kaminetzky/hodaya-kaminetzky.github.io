@@ -176,7 +176,7 @@ footer .full.wait{clip-path:inset(50.5% 0 0)}
 .cinema h2,.reels h2,.prices h2{text-align:center}
 .note{text-align:center;margin:10px auto 0;max-width:34em;color:var(--soft)}
 .screen{position:relative;width:min(1120px,100%,calc(58vh*2.26));margin:38px auto 0}
-.glow{position:absolute;inset:-6% -5% -16%;background:center/cover no-repeat;filter:blur(70px) saturate(1.3);opacity:.5;border-radius:50%}
+.glow{position:absolute;inset:-6% -5% -16%;background:center/cover no-repeat;filter:blur(70px) saturate(1.3);opacity:.5;border-radius:50%}.glow.baked{inset:-22% -17% -32%;filter:none;border-radius:0;background-size:100% 100%}
 .screen .vp[hidden]{display:none}
 .seats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);width:min(1120px,100%,calc(58vh*2.26));margin:22px auto 14px}
 .seats button{border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:#000;position:relative;aspect-ratio:1920/850}
@@ -395,11 +395,11 @@ nav{padding-top:var(--promo)}
 .cd span{display:block;min-width:46px;padding:5px 4px 4px;border-radius:9px;background:rgba(23,6,14,.72);box-shadow:inset 0 0 0 1px rgba(255,224,143,.6);text-align:center;color:#fff;font-size:.74rem;font-weight:400;line-height:1.1}
 .cd span u{display:block;text-decoration:none;font:700 1.45rem/1.05 Oswald,sans-serif;font-variant-numeric:tabular-nums;color:#ffe08f}
 .tw{position:absolute;inset:0;pointer-events:none}
-.tw i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:#ffe9b8;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:tw 2.6s ease-in-out infinite}
+.tw i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffe9b8' d='M50 0L58 42L100 50L58 58L50 100L42 58L0 50L42 42z'/%3E%3C/svg%3E") 0 0/100% 100%;animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.45) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .tw em{position:absolute;top:0;width:var(--s);height:100%;animation:fallg 6s linear infinite}.tw em::before{content:"";position:absolute;bottom:0;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 @keyframes fallg{0%{transform:translateY(-100%)}50%{transform:translate(9px,-48%)}100%{transform:translateY(8%)}}
-.offer{overflow:hidden}.over .st{display:none}@media(max-width:760px){.offer .tw :nth-child(3n),.promo .tw :nth-child(3n){display:none}}.stub>:not(.tw):not(.off){position:relative}
+.tw.rest>*,.promo .tw :nth-child(5n),.promo .tw :nth-child(5n+2),.offer .tw :nth-child(5n),.offer .tw :nth-child(5n+2){display:none}.rest>.big,.rest.off{animation-play-state:paused}.offer{overflow:hidden}.over .st{display:none}@media(max-width:760px){.offer .tw :nth-child(3n),.promo .tw :nth-child(3n){display:none}}.stub>:not(.tw):not(.off){position:relative}
 .offer{position:relative;width:min(1000px,100%);margin:28px auto 0;padding:26px 18px 28px;text-align:center;border-radius:26px;background:radial-gradient(80% 120% at 50% 0,rgba(246,150,46,.5),transparent 70%),linear-gradient(120deg,#8d1743,#b92f49 50%,#a5471b);box-shadow:inset 0 0 0 2px #ffd98a,0 0 60px rgba(239,95,92,.35)}
 .offer p{position:relative;font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:500;line-height:1.35}
 .offer .big{position:relative;display:block;font-size:clamp(3.5rem,10vw,6.6rem);line-height:1.02;margin:2px 0 4px;animation:beat 1.8s ease-in-out infinite}
@@ -411,7 +411,7 @@ nav{padding-top:var(--promo)}
 .off b{display:block;font:700 2.4rem/1 Oswald,sans-serif;direction:ltr;color:#ffe08f}.off .tw{inset:-12px}
 /* נצנצים עדינים על כל האתר. נעלמים כשטיזר מתנגן */
 #dust{position:fixed;inset:var(--nav) 0 0;z-index:19;pointer-events:none;overflow:hidden;transition:opacity .7s}#dust.hush{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
-#dust i{position:absolute;width:var(--s);height:var(--s);opacity:0;background:radial-gradient(closest-side,#fff,rgba(255,236,196,.55) 14%,transparent 34%),radial-gradient(50% 5% at 50% 50%,#fff3d6,transparent),radial-gradient(5% 50% at 50% 50%,#fff3d6,transparent);animation:dust 5s ease-in-out infinite}
+#dust i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);opacity:0;background:radial-gradient(closest-side,#fff,rgba(255,236,196,.55) 14%,transparent 34%),radial-gradient(50% 5% at 50% 50%,#fff3d6,transparent),radial-gradient(5% 50% at 50% 50%,#fff3d6,transparent);animation:dust 5s ease-in-out infinite}
 @keyframes dust{0%,100%{opacity:0;transform:translateY(0) scale(.5)}45%{opacity:var(--o)}50%{transform:translateY(-7px) scale(1)}55%{opacity:var(--o)}}
 .over #dust{display:none}
 .conf{position:fixed;z-index:50;pointer-events:none;left:0;top:0}
@@ -517,7 +517,7 @@ const sharp = !tall && innerWidth * devicePixelRatio > 2000 && !(navigator.conne
 // הסרטון מתחיל אחרי הרחפן, בבנות ליד הקיר, וחוזר לאותה נקודה
 const HERO0 = 4; // בדיוק בתחילת שוט וגם נקודת מפתח בקובץ, ולכן מתחיל חלק בלי קרטוע
 v.addEventListener('loadedmetadata', () => { if (v.currentTime < HERO0) v.currentTime = HERO0; }); v.addEventListener('ended', () => { v.currentTime = HERO0; run(); });
-let blocked = () => {}; const run = () => { if (started && !stopped && v.paused) v.play().catch(e => { if (e && e.name === 'NotAllowedError') blocked(); }); };
+let blocked = () => {}; let heroSeen = true; const run = () => { if (started && !stopped && heroSeen && v.paused) v.play().catch(e => { if (e && e.name === 'NotAllowedError') blocked(); }); };
 if (sharp) v.addEventListener('error', () => { v.src = 'media/hero-mix.mp4'; run(); }, {once: true});
 if (!v.getAttribute('src')) v.src = tall ? 'media/hero-mix-phone.mp4' : sharp ? 'media/hero-mix-2k.mp4' : 'media/hero-mix.mp4';
 const icon = () => { $('pause').setAttribute('aria-label', stopped ? 'הפעלת הסרטון' : 'עצירת הסרטון'); $('pause').querySelector('path').setAttribute('d', stopped ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'); };
@@ -525,7 +525,10 @@ $('pause').onclick = () => { stopped = !stopped; stopped ? v.pause() : run(); ic
 icon(); ['touchstart', 'pointerdown', 'keydown', 'scroll'].forEach(n => addEventListener(n, run, {passive: true})); addEventListener('pageshow', run);
 ['loadedmetadata', 'loadeddata', 'canplay'].forEach(n => v.addEventListener(n, run));
 // שומר שהסרט של הפתיחה תמיד מתנגן לבד: גם בכניסה לאתר וגם כשחוזרים אליו מלמטה (חוץ ממתי שעצרו אותו בכפתור)
-setInterval(() => { if (!document.hidden && v.getBoundingClientRect().bottom > 0) run(); }, 600);
+// כשהסרט לא נראה (גללו הלאה, או שדף ההיכרות מכסה אותו) הוא נח, כדי שהגלילה תהיה חלקה. חוזרים אליו והוא ממשיך
+let heroNear = true; const heroCheck = () => { const on = heroNear && !(grow >= 1 && growT >= 1 && !flat); if (on === heroSeen) return; heroSeen = on; if (on) run(); else if (!v.paused) v.pause(); };
+new IntersectionObserver(e => { heroNear = e[e.length - 1].isIntersecting; heroCheck(); }, {rootMargin: '25%'}).observe(v);
+setInterval(() => { if (!document.hidden) { heroCheck(); run(); } }, 600);
 // גיבוי: יש טלפונים שלא מרשים לסרטון להתנגן לבד. אז מראים את תחילת הקליפ כרצף תמונות שזז בלי מגע, עד שהסרטון עצמו מתחיל
 { const fb = $('flip'), im = fb.firstChild; let n = 0, on = false, tick = 0;
   const off = () => { on = false; clearInterval(tick); fb.classList.remove('on'); };
@@ -655,7 +658,7 @@ const draw = () => {
 };
 const shade = () => { const fade = 1 - part(Math.max(grow, growT), .03, .22); $('title').style.opacity = fade; $('stats').style.opacity = fade; $('stats').style.visibility = fade > 0 ? '' : 'hidden'; }; // השם והכתוביות נעלמים כשהפרפר נפתח, וחוזרים איתו
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-const live = now => { const dt = Math.min(.05, (now - (gl || now)) / 1000), was = grow; gl = now; if (!flat) { const g = grow + (growT - grow) * (1 - Math.exp(-dt * 2.4)); grow = Math.abs(growT - g) < .002 ? growT : g; } if (!flat && (grow < 1 || was < 1) && show.getBoundingClientRect().bottom > 0) { fly(now); shade(); } requestAnimationFrame(live); };
+const live = now => { const dt = Math.min(.05, (now - (gl || now)) / 1000), was = grow; gl = now; if (!flat) { const g = grow + (growT - grow) * (1 - Math.exp(-dt * 2.4)); grow = Math.abs(growT - g) < .002 ? growT : g; } if (!flat && (grow < 1 || was < 1) && show.getBoundingClientRect().bottom > 0) { fly(now); shade(); } heroCheck(); requestAnimationFrame(live); };
 addEventListener('scroll', ask, {passive: true}); addEventListener('resize', measure); document.fonts.ready.then(measure); measure(); if (!calm) requestAnimationFrame(live);
 
 // הפתיחה: הסרט רץ בתוך האותיות ומחכה. גלילה קטנה ראשונה (או נגיעה, או מקש) מכניסה את המצלמה דרכן, והסרט ממלא את המסך
@@ -880,10 +883,12 @@ if (!document.documentElement.classList.contains('over')) {
       e.className = 'conf'; e.style.cssText = `width:${w}px;height:${w * (i % 3 ? 1.7 : 1)}px;background:${C[i % 5]};border-radius:${i % 3 ? 2 : 50}${i % 3 ? 'px' : '%'}`; document.body.append(e);
       e.animate([{transform: `translate(${x}px,${y}px) rotate(0)`, opacity: 1, easing: 'cubic-bezier(.1,.7,.3,1)'}, {transform: `translate(${x + dx * .7}px,${y - up}px) rotate(${spin * .4}deg)`, opacity: 1, offset: .3, easing: 'cubic-bezier(.4,0,.8,.6)'}, {transform: `translate(${x + dx}px,${y + 420}px) rotate(${spin}deg)`, opacity: 0}], {duration: 2400 + Math.random() * 1400, delay: Math.random() * 250, fill: 'backwards'}).onfinish = () => e.remove(); } };
   // נצנצים עדינים בכל האתר: מעטים, בעיקר בצדדים, וכל אחד מופיע בכל פעם במקום אחר
-  if (!calm) { const dust = $('dust'), place = e => { const u = Math.random(), x = Math.random() < .7 ? (u < .5 ? u * .5 : 1 - (1 - u) * .5) : u; e.style.left = (x * 100).toFixed(1) + '%'; e.style.top = (Math.random() * 96).toFixed(1) + '%'; };
-    for (let i = 0, n = root.clientWidth > 760 ? 26 : 13; i < n; i++) { const e = document.createElement('i'), d = 3.5 + Math.random() * 3.5; e.style.cssText = `--s:${(12 + Math.random() * 16).toFixed(0)}px;--o:${(.4 + Math.random() * .4).toFixed(2)};margin-left:-10px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s`; place(e); e.addEventListener('animationiteration', () => place(e)); dust.append(e); }
+  if (!calm) { const dust = $('dust'), place = e => { const u = Math.random(), x = Math.random() < .7 ? (u < .5 ? u * .5 : 1 - (1 - u) * .5) : u; e.style.translate = `${(x * 100).toFixed(1)}vw ${(Math.random() * 88).toFixed(1)}vh`; };
+    for (let i = 0, n = root.clientWidth > 760 ? 20 : 10; i < n; i++) { const e = document.createElement('i'), d = 3.5 + Math.random() * 3.5; e.style.cssText = `--s:${(12 + Math.random() * 16).toFixed(0)}px;--o:${(.4 + Math.random() * .4).toFixed(2)};margin-left:-10px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s`; place(e); e.addEventListener('animationiteration', () => place(e)); dust.append(e); }
     let wake = 0; const hush = () => { clearTimeout(wake); if (all('#films video').some(v => !v.paused && !v.ended)) dust.classList.add('hush'); else wake = setTimeout(() => dust.classList.remove('hush'), 900); };
     ['play', 'playing', 'pause', 'ended'].forEach(n => document.addEventListener(n, hush, true)); }
+  // נצנצים שלא נמצאים על המסך נחים
+  { const eye = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)), {rootMargin: '120px'}); all('.tw').forEach(e => { if (!e.closest('.promo')) { e.classList.add('rest'); eye.observe(e); } }); all('.offer,.off').forEach(e => eye.observe(e)); }
   let away = true; new IntersectionObserver(e => { const v = e[0].intersectionRatio; if (v > .6 && away) { away = false; party(); } else if (!v) away = true; }, {threshold: [0, .65]}).observe($('offer'));
 }
 const menu = on => { $('nav').classList.toggle('open', on); $('burger').setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
@@ -1010,12 +1015,17 @@ const screens = TEASERS.map((n, i) => {
   const w = player(t, TEASER_LEN[n - 1]); w.hidden = i > 0; $('screen').append(w); return w;
 });
 $('seats').innerHTML = screens.map((_, i) => `<button class="${i ? '' : 'on'}" aria-label="הקרנת טיזר ${i + 1}"><img data-src="media/teaser${TEASERS[i]}.jpg" alt="" loading="lazy"><span class="vp-len">${mmss(TEASER_LEN[TEASERS[i] - 1])}</span></button>`).join('');
-after(() => { $('glow').style.backgroundImage = 'url(media/teaser1.jpg)'; all('#seats img[data-src]').forEach(i => { i.src = i.dataset.src; }); });
+// ההילה סביב המסך מוכנה מראש כתמונה קטנה ומטושטשת, במקום לטשטש מחדש בכל גלילה
+const halo = n => { const g = $('glow'), im = new Image(), src = `media/teaser${n}.jpg`; im.onload = () => { try {
+  const a = document.createElement('canvas'), b = document.createElement('canvas'), ax = a.getContext('2d'), bx = b.getContext('2d'); a.width = 12; a.height = 6; ax.drawImage(im, 0, 0, 12, 6); b.width = 240; b.height = 120; bx.imageSmoothingQuality = 'high'; bx.drawImage(a, 0, 0, 240, 120);
+  bx.globalCompositeOperation = 'destination-in'; bx.setTransform(1, 0, 0, .5, 0, 0); const gr = bx.createRadialGradient(120, 120, 0, 120, 120, 120); for (let i = 0; i <= 12; i++) { const t = i / 12, k = t < .45 ? 0 : (t - .45) / .55; gr.addColorStop(t, `rgba(0,0,0,${(1 - k * k * (3 - 2 * k)).toFixed(3)})`); } bx.fillStyle = gr; bx.fillRect(0, 0, 240, 240);
+  g.style.backgroundImage = `url(${b.toDataURL()})`; g.classList.add('baked'); } catch (_) { g.classList.remove('baked'); g.style.backgroundImage = `url(${src})`; } }; im.src = src; };
+after(() => { halo(1); all('#seats img[data-src]').forEach(i => { i.src = i.dataset.src; }); });
 const seats = all('#seats button');
 new IntersectionObserver(e => { if (e[0].intersectionRatio < .3 && !document.fullscreenElement && !document.webkitFullscreenElement) all('#films video').forEach(t => { if (!t.paused) t.pause(); }); }, {threshold: [0, .3]}).observe($('screen'));
 seats.forEach((b, i) => { b.onclick = () => {
   screens.forEach((w, k) => { w.hidden = k !== i; if (k !== i) w.querySelector('video').pause(); }); seats.forEach((o, k) => o.classList.toggle('on', k === i));
-  $('glow').style.backgroundImage = `url(media/teaser${TEASERS[i]}.jpg)`; const t = screens[i].querySelector('video'); if (t.paused) screens[i].querySelector('.vp-play').click();
+  halo(TEASERS[i]); const t = screens[i].querySelector('video'); if (t.paused) screens[i].querySelector('.vp-play').click();
 }; });
 
 // כמו ביוטיוב: כשטיזר נגמר, מוצע הטיזר הבא עם ספירה לאחור של 10 שניות, ואפשר לבטל
@@ -1086,7 +1096,7 @@ const zoomAt = (s, cx, cy, anim) => { s = clamp(s, 1, 5); const ox = cx - innerW
 }
 const rows = [0, 1].map(r => {
   const box = document.createElement('div'), tiles = PICS.map((n, i) => i % 2 === r ? [n, i] : 0).filter(Boolean); box.className = 'rowbox';
-  const strip = h => tiles.map(([n, i]) => `<button data-i="${i}" ${h} style="aspect-ratio:${WIDE.includes(n) ? '3/2' : '2/3'}" aria-label="הגדלת תמונה ${i + 1}"><img src="media/t${n}.jpg" alt="" loading="lazy" draggable="false"></button>`).join('');
+  const strip = h => tiles.map(([n, i]) => `<button data-i="${i}" ${h} style="aspect-ratio:${WIDE.includes(n) ? '3/2' : '2/3'}" aria-label="הגדלת תמונה ${i + 1}"><img src="media/t${n}.jpg" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('');
   box.innerHTML = `<div class="row">${strip('')}${strip('tabindex="-1" aria-hidden="true"')}</div><button class="nudge l" aria-label="תמונות משמאל">‹</button><button class="nudge r" aria-label="תמונות מימין">›</button>`;
   $('rows').append(box); const o = {el: box.firstChild, x: 0, dir: r ? -1 : 1, glide: 0, hold: false, down: false, moved: false};
   box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') o.hold = true; }); box.addEventListener('pointerleave', () => { o.hold = false; });
